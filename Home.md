@@ -26,14 +26,14 @@ Para facilitar la llamada al BOPF se ha creado una clase helper que sirve para a
 
 La petición puede pasarse cualquier tipo de datos, si se le pasa una estructura o tabla interna esta se convierte a JSON. / The request can be passed any type of data, if an internal structure or table is passed it is converted to JSON.
 
-Las peticiones se envian de una en una porque por cada petición se devuelve un ID único que permite hacer su siguiente en la cadena de bloques. / Requests are sent one at a time because for each request a unique ID is returned that allows you to do your next one in the blockchain.
+Las peticiones se envían de una en una porque por cada petición se devuelve un ID único que permite hacer su seguimiento en la cadena de bloques. / Requests are sent one at a time because for each request a unique ID is returned that allows tracking in the blockchain.
 
 Cuando se añade la petición es posible lanzar el proceso de blockchain. Este lanzamiento se realizará en un proceso de fondo a través de un programa. Aunque la clase helper tiene un método para lanzar el proceso manualmente, en online o en fondo. / When the request is added it is possible to launch the blockchain process. This launch will take place in a background process process through a program. Although the helper class has a method to launch the process manually, online or in the background.
 
 ### Objetos ABAP destacados / ABAP Featured Objects
 
 * ZBC_DDL_REQUEST -> Es el CDS/BOPF que guarda las peticiones / It is the CDS / BOPF that saves the requests
- * El método ADD_REQUEST es el que permite añadir peticiones y poder lanzar el motor.
+  * El método ADD_REQUEST es el que permite añadir peticiones y poder lanzar el motor.
 * ZCL_BC_HELPER_REQUEST -> Clase que facilita el acceso al BOPF / Class that facilitates access to the BOPF
 * ZBC_R_GENERATE_REQUEST -> Programa que genera entradas dummys para poder probar el motor / Program that generates dummys inputs to be able to test the engine
 
@@ -47,17 +47,20 @@ El motor blockchain es un BOPF normal que tiene tres nodos: / The blockchain eng
 
 Los pasos del motor, de manera resumida, son los siguientes: / The engine steps, in summary, are as follows:
 
-1. El primer paso es bloquear todo el proceso, el motivo es que evitar que un id de petición se proceso en dos cadenas de bloque. / The first step is to block the entire process, the reason is to prevent a request id from being processed in two blockchains.
-1. Se busca la cadena de bloque activa. Si no existe se crea, y además se añade el "genesis block" / The active block chain is searched. If it does not exist, it is created, and the "genesis block" is added
-1. Se añaden las peticiones a la cadena de bloque, cada bloque tiene un limite de peticiones, se eliminan las peticiones añadidas y se cambia el estado de la cadena de bloques a "En proceso", de esta manera ese cadena de valores no se tratará mientras esta en ejecución. / The requests are added to the block chain, each block has a limit of requests, the added requests are eliminated and the state of the blockchain is changed to "In process"
-1.  Se desbloquea el proceso, ya que al tener estado "En proceso" esa cadena de bloques no se podrá tratar. / The process is unlocked, since having "In process" status that blockchain cannot be processed.
-1. Se ejecuta el cálculo del "proof at work". A partir de la primera petición añadida, es decir, si la cadena de bloque tenía 5 peticiones y se añaden 2 peticiones, el cálculo será de las 2 peticiones añadidas. / The "proof at work" calculation is executed. From the first request added, that is, if the block chain had 5 requests and 2 requests are added, the calculation will be of the 2 requests added.
-1. Cuando termina el cálculo se mira si el número de bloque es inferior al límite. Si es así, se cambia el estado a "Activo"(se puede volver a procesar). Sino, entonces se cambio el estado a "Completado". / When the calculation is finished, you can see if the block number is lower than the limit If so, the status is changed to "Active" (can be reprocessed). If not, then the state was changed to "Completed."
+1. El primer paso es bloquear todo el proceso, el motivo es que evitar que un id de petición se procese en dos blockchain distintos. / The first step is to block the entire process, the reason is to prevent a request id from being processed in two different blockchain.
+1. Se busca el blockchain activo. Si no existe se crea, y además se añade el "genesis block" / The active blockchain is searched. If it does not exist, it is created, and the "genesis block" is added
+1. Se añaden las peticiones al blockchain, cada bloque tiene un limite de peticiones, se eliminan las peticiones añadidas y se cambia el estado del blockchain a "En proceso", de esta manera ese cadena de valores no se tratará mientras esta en ejecución. / The requests are added to the block chain, each block has a limit of requests, the added requests are eliminated and the state of the blockchain is changed to "In process"
+1.  Se desbloquea el proceso, ya que al tener estado "En proceso" ese blockchain no se podrá tratar. / The process is unlocked, since having "In process" status that blockchain cannot be processed.
+1. Se ejecuta el cálculo del "proof at work". A partir de la primera petición añadida, es decir, si el blockchain tenía 5 peticiones y se añaden 2 peticiones, el cálculo será de las 2 peticiones añadidas. / The "proof at work" calculation is executed. From the first request added, that is, if the blockchain had 5 requests and 2 requests are added, the calculation will be of the 2 requests added.
+1. Cuando termina el cálculo se mira si el número de bloque es inferior al límite. Si es así, se cambia el estado a "Activo"(se puede volver a procesar). Sino, se cambia el estado a "Completado". / When the calculation is finished, you can see if the block number is lower than the limit If so, the status is changed to "Active" (can be reprocessed). If not, then the state was changed to "Completed."
 1. Se muestra un listado ALV con el resultado del proceso. / An ALV listing is shown with the result of the process.
 
 En este caso se ha creado una clase helper que simplifica las llamadas al BOPF. / In this case, a helper class has been created that simplifies calls to the BOPF.
 
 ### Objetos ABAP destacados / ABAP Featured Objects
 
-
+* ZBC_BO_BLOCKCHAIN -> Es el BOPF encargado de guardar los blockchain. Además, tiene habilitada una acción para poder hacer cálculo del "proof at work" / It is the BOPF in charge of saving the blockchain. In addition, you have an action enabled to calculate the "proof at work"
+* ZCL_BC_HELPER_BLOCKCHAIN -> Clase que facilita el acceso al BOPF. / Class that facilitates access to the BOPF.
+* ZCL_BC_BLOCKCHAIN -> Clase principal del proceso de blockchain. Es la clase que realiza la lectura de las peticiones(usando la clase ZCL_BC_HELPER_REQUEST), cambio de status, creación nuevos blockchain y lanzamiento del cálculo del "proof at work". Es la clase que se llama desde el lanzador del proceso de blockchain (ZBC_R_LAUNCH_BLOCKCHAIN) y el monitor de blockchain (ZBC_R_MONITOR_BLOCKCHAIN) / Main class of the blockchain process. It is the class that performs the reading of the requests (using the class ZCL_BC_HELPER_REQUEST), change of status, creation of new blockchain and launch of the calculation of "proof at work". It is the class that is called from the blockchain process launcher (ZBC_R_LAUNCH_BLOCKCHAIN) and the blockchain monitor (ZBC_R_MONITOR_BLOCKCHAIN)
+  * El método ID_REQUEST_DATA_CHECK permite validar la integridad de datos de una petición. Se le pasa la petición y los datos, se calcula el "proof at work". Si el hash obtenido es igual al obtenido cuando se añadio el bloque entonces los datos son consistentes. / The ID_REQUEST_DATA_CHECK method allows you to validate the data integrity of a request. The request and the data are passed, the "proof at work" is calculated. If the hash obtained is equal to that obtained when the block was added then the data is consistent.
 
