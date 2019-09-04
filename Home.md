@@ -65,3 +65,9 @@ En este caso se ha creado una clase helper que simplifica las llamadas al BOPF. 
   * El método ID_REQUEST_DATA_CHECK permite validar la integridad de datos de una petición. Se le pasa la petición y los datos, se calcula el "proof at work". Si el hash obtenido es igual al obtenido cuando se añadio el bloque entonces los datos son consistentes. / The ID_REQUEST_DATA_CHECK method allows you to validate the data integrity of a request. The request and the data are passed, the "proof at work" is calculated. If the hash obtained is equal to that obtained when the block was added then the data is consistent.
 * ZBC_R_LAUNCH_BLOCKCHAIN -> Programa que se usa para lanzar el motor blockchain de forma online o en fondo. Es el programa que usa la clase ZCL_BC_HELPER_REQUEST para iniciar el proceso de cálculo. El programa muestra un listado ALV con el resultado de los bloques procesados. / Program used to launch the blockchain engine online or in the background. It is the program that uses the ZCL_BC_HELPER_REQUEST class to start the calculation process. The program shows an ALV list with the result of the blocks processed.
 * ZBC_R_MONITOR_BLOCKCHAIN -> Programa que muestra un listado con los datos del blockchain. Se puede filtrar por los campos principales: id blockchain, id petición, etc. / Program that shows a list with the blockchain data. It can be filtered by the main fields: id blockchain, request id, etc.
+
+## Flujo del proceso / Flow of the process
+
+En la siguiente imagen se explica el proceso completo del motor de blockchain: / The following image explains the complete blockchain engine process
+
+![Process flow](https://github.com/irodrigob/blockchain_engine/tree/master/docs/Process_Flow_blockchain.png)
