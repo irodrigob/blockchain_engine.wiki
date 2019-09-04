@@ -80,7 +80,11 @@ En este caso se ha creado una clase helper que simplifica las llamadas al BOPF. 
   * Constant CS_PROCESS_BC_CUSTO -> Se configura el programa que lanzará el motor en fondo/online y el nombre del job para el proceso de fondo. / You configure the program that will launch the engine in background/online and the name of the job for the background process.
   * Constant CS_PROCESS_BC_CUSTO -> Se configura como va a funcionar el motor de blockchain. Opciones que tiene: / It is configured how the blockchain engine will work. Options you have:
     * Número de bloques por cadena. / Number of blocks per chain.
-    *
+    * Dato que se añade al "genesis block". / Data added to the "genesis block".
+    * Algoritmo para obtener el HASH, se usa el SHA1. / Algorithm to obtain the HASH, the SHA1 is used.
+    * Número de índice de bloque inicial. / Initial block index number.
+    * Nonce inicial para el cálculo del HASH. / Initial nonce for the calculation of HASH.
+    * Valor del "proof at work" esperado. Se compara que se igual al valor inicial del HASH obtenido. / Value of the expected "proof at work". It is compared to equal the initial value of the HASH obtained.
 
 ## Flujo del proceso / Flow of the process
 
