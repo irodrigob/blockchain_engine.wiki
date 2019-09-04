@@ -76,4 +76,4 @@ En la siguiente imagen se explica el proceso completo del motor de blockchain: /
 
 En la siguiente imagen se explica los objetos ABAP creados y como se relacionan entre ellos: / The following image explains the ABAP objects created and how they relate to each other:
 
-![Abap Objects](https://github.com/irodrigob/blockchain_engine/blob/master/docs/Process_Flow_ blockchain_Objetos_ABAP.png)
+![Abap Objects](https://github.com/irodrigob/blockchain_engine/blob/master/docs/Process_Flow_blockchain_Objetos_ABAP.png)
