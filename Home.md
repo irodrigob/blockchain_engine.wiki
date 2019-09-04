@@ -68,6 +68,12 @@ En este caso se ha creado una clase helper que simplifica las llamadas al BOPF. 
 
 ## Flujo del proceso / Flow of the process
 
-En la siguiente imagen se explica el proceso completo del motor de blockchain: / The following image explains the complete blockchain engine process
+En la siguiente imagen se explica el proceso completo del motor de blockchain: / The following image explains the complete blockchain engine process:
 
-![Process flow](https://github.com/irodrigob/blockchain_engine/tree/master/docs/Process_Flow_blockchain.png)
+![Process flow](https://github.com/irodrigob/blockchain_engine/blob/master/docs/Process_Flow_blockchain.png)
+
+## Objetos ABAP / ABAP Object
+
+En la siguiente imagen se explica los objetos ABAP creados y como se relacionan entre ellos: / The following image explains the ABAP objects created and how they relate to each other:
+
+![Abap Objects](https://github.com/irodrigob/blockchain_engine/blob/master/docs/Process_Flow_ blockchain_Objetos_ABAP.png)
